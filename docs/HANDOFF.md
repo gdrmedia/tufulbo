@@ -46,3 +46,7 @@ White on gold button 4.96, gold title on cream 4.68, LIVE pill 5.02, white on gr
 - Match history is not pruned.
 - No cleanup of abandoned clip uploads.
 - One DM room per pair of users, so the "About:" listing is the latest one discussed.
+
+## Share a public test link
+`scripts/share.sh` starts a Cloudflare Quick Tunnel (no account), restarts the production server with `PUBLIC_ORIGIN` set to the tunnel URL, keeps the Mac awake (`caffeinate`) and prints the URL.
+The link changes on each run. It works only while the Mac is awake and online. Anyone with the link can sign in and upload. Stop it with `scripts/share.sh --stop` (the server keeps running on localhost). A fresh link can take a minute to resolve on some networks.
